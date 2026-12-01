@@ -13,21 +13,21 @@ npm ci
 npm start
 ```
 
-Production compilation: `npm run build`. Run the four recruiter-path tests with
+Production compilation: `npm run build`. Run the recruiter-path tests with
 `npm test -- --watchAll=false --runInBand`. GitHub Actions runs both checks.
-Tests cover project filters, source links, language persistence and homepage
-navigation. They do not replace manual browser and PDF checks.
+They do not replace manual browser and PDF checks.
 
-The homepage highlights three projects, with direct access to the CV and contact.
-The complete gallery separates Full Stack/Web and BI/Data, while showing internship
-source restrictions. French/English selection persists when browser storage permits;
-the language is also declared on the page. Secondary routes load on demand.
+The homepage opens with a technology matrix: pick a technology and see the
+internships and projects where it was used. Content lives in
+`src/profile.js`, `src/translations.js` and `src/components/Projects/projectData.js`.
+Resumes (French and English) are in `public/cv/`; `public/cvhawala.pdf` keeps the
+older link working. Screenshots are served as WebP in two widths.
 
 ## Selected work
 
-- [LouzirModeIntime](https://louzirmodeintime-production.up.railway.app/):
-  Laravel/Bagisto and Vue.js e-commerce store with an admin-managed catalogue,
-  shipping settings, responsive theme and demonstration data.
+- [LouzirModeIntime](https://github.com/hawalayessin/LouzirModeIntime):
+  customization of a Bagisto (Laravel, Vue.js) e-commerce store in French, English
+  and Arabic, with demonstration data. The public demo is currently offline.
 
 - [DigMaco Analytics](https://github.com/hawalayessin/user-behavior-analytics):
   final-year project, with API, analytical warehouse, dashboards and an ETL component.
@@ -41,7 +41,8 @@ The ETL component belongs to DigMaco and is not counted as a separate gallery pr
 
 ## Attribution
 
-The application uses React, Bootstrap and the other libraries listed in its
-package manifest. Preserve the original template and dependency attribution when
+The application uses React, React Router, the Archivo typeface and the other libraries listed in its
+package manifest. The first version started from Soumyajit Behera's portfolio template
+([soumyajit4419](https://github.com/soumyajit4419)). Preserve the original template and dependency attribution when
 redistributing it. Project screenshots and claims should reflect work the author
 can explain in an interview.

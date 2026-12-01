@@ -1,107 +1,53 @@
 import React, { useEffect, useState } from "react";
-import Navbar from "react-bootstrap/Navbar";
-import Nav from "react-bootstrap/Nav";
-import Container from "react-bootstrap/Container";
-import { Link, NavLink } from "react-router-dom";
-import {
-  AiOutlineHome,
-  AiOutlineFundProjectionScreen,
-  AiOutlineUser,
-} from "react-icons/ai";
-import { CgFileDocument } from "react-icons/cg";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { useTranslation } from "../i18n";
 
-function NavBar() {
-  const [expand, updateExpanded] = useState(false);
-  const [navColour, updateNavbar] = useState(false);
-  const { lang, setLang, t } = useTranslation();
+const links = [
+  ["/", "nav_home"],
+  ["/about", "nav_about"],
+  ["/project", "nav_projects"],
+  ["/resume", "nav_resume"],
+];
 
+function Navbar() {
+  const { lang, setLang, t } = useTranslation();
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+
+  useEffect(() => setOpen(false), [pathname]);
   useEffect(() => {
-    const scrollHandler = () => updateNavbar(window.scrollY >= 20);
-    scrollHandler();
-    window.addEventListener("scroll", scrollHandler, { passive: true });
-    return () => window.removeEventListener("scroll", scrollHandler);
-  }, []);
+    if (!open) return undefined;
+    const close = (event) => event.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
 
   return (
-    <Navbar
-      expanded={expand}
-      fixed="top"
-      expand="md"
-      className={navColour ? "sticky" : "navbar"}
-    >
-      <Container>
-        <Navbar.Brand as={Link} to="/" className="d-flex align-items-center" aria-label="Yassine Ben Hawala — Accueil / Home">
-          <span className="navbar-brand-text">YBH</span>
-        </Navbar.Brand>
-        <Navbar.Toggle
-          label={lang === "fr" ? "Ouvrir ou fermer le menu" : "Open or close menu"}
-          aria-controls="responsive-navbar-nav"
-          onClick={() => {
-            updateExpanded(expand ? false : "expanded");
-          }}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="responsive-navbar-nav">
-          <Nav className="ms-auto" defaultActiveKey="#home">
-            <Nav.Item>
-              <Nav.Link as={NavLink} end to="/" onClick={() => updateExpanded(false)}>
-                <AiOutlineHome style={{ marginBottom: "2px" }} /> {t("nav_home")}
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={NavLink}
-                to="/about"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineUser style={{ marginBottom: "2px" }} /> {t("nav_about")}
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={NavLink}
-                to="/project"
-                onClick={() => updateExpanded(false)}
-              >
-                <AiOutlineFundProjectionScreen
-                  style={{ marginBottom: "2px" }}
-                />{" "}
-                {t("nav_projects")}
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item>
-              <Nav.Link
-                as={NavLink}
-                to="/resume"
-                onClick={() => updateExpanded(false)}
-              >
-                <CgFileDocument style={{ marginBottom: "2px" }} /> {t("nav_resume")}
-              </Nav.Link>
-            </Nav.Item>
-
-            <Nav.Item className="lang-toggle-item">
-              <button
-                className="lang-toggle-btn"
-                onClick={() => setLang(lang === "fr" ? "en" : "fr")}
-                aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
-              >
-                <span className={lang === "fr" ? "lang-active" : ""}>FR</span>
-                <span className="lang-sep">|</span>
-                <span className={lang === "en" ? "lang-active" : ""}>EN</span>
-              </button>
-            </Nav.Item>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <header className="site-header">
+      <div className="wrap site-header-inner">
+        <Link className="site-name" to="/">Yassine Ben Hawala</Link>
+        <button type="button" className="menu-toggle" aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
+          {open ? t("projects_close") : "Menu"}
+        </button>
+        <nav id="site-nav" className={open ? "site-nav is-open" : "site-nav"} aria-label={t("nav_label")}>
+          <ul>
+            {links.map(([to, key]) => (
+              <li key={to}><NavLink to={to} end={to === "/"}>{t(key)}</NavLink></li>
+            ))}
+          </ul>
+          <button
+            type="button"
+            className="lang-toggle"
+            lang={lang === "fr" ? "en" : "fr"}
+            aria-label={lang === "fr" ? "Switch to English" : "Passer en français"}
+            onClick={() => setLang(lang === "fr" ? "en" : "fr")}
+          >
+            {lang === "fr" ? "English" : "Français"}
+          </button>
+        </nav>
+      </div>
+    </header>
   );
 }
 
-export default NavBar;
+export default Navbar;
