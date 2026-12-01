@@ -202,6 +202,7 @@ main:focus, article:focus, li:focus { outline: none; }
 .certificates { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem 1.5rem; }
 .certificate { width: 100%; padding: 0; margin-bottom: 0.9rem; background: none; border: 0; cursor: zoom-in; }
 .certificate img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; box-shadow: var(--depth); }
+.certificates :is(h3, p) { position: relative; z-index: 1; }
 .certificates h3 { font-size: 1.0625rem; }
 .certificates p { color: var(--muted); font-size: 0.95rem; }
 .resumes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(1.5rem, 4vw, 4rem); }
