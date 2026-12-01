@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Tilt from "../Tilt";
 import Lightbox from "../Lightbox";
 import { certifications } from "../../profile";
 import { useTranslation } from "../../i18n";
@@ -13,9 +14,9 @@ function Certifications() {
         {certifications.map((item) => (
           <li key={item.id}>
             {item.image && (
-              <button type="button" onClick={() => setSelected(item)} aria-label={`${t("about_certificate_open")} : ${item.title}`}>
+              <Tilt as="button" type="button" className="certificate" onClick={() => setSelected(item)} aria-label={`${t("about_certificate_open")} : ${item.title}`}>
                 <img src={item.image.thumb} width={item.image.width} height={item.image.height} alt="" loading="lazy" decoding="async" />
-              </button>
+              </Tilt>
             )}
             <h3>{item.title}</h3>
             <p>{item.date ? `${item.issuer}, ${item.date[lang]}` : item.issuer}</p>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import Tilt from "../Tilt";
 import portrait from "../../Assets/portrait.webp";
 import ExternalLink from "../ExternalLink";
 import ProjectCard from "../Projects/ProjectCard";
@@ -7,6 +8,8 @@ import TechMatrix from "./TechMatrix";
 import { getProjects } from "../Projects/projectData";
 import { contact, getResume } from "../../profile";
 import { useTranslation } from "../../i18n";
+
+const shots = `${process.env.PUBLIC_URL}/projects`;
 
 function Home() {
   const { t, lang } = useTranslation();
@@ -26,7 +29,11 @@ function Home() {
               <a className="link" href={`mailto:${contact.email}`}>{t("hero_contact")}</a>
             </div>
           </div>
-          <img className="hero-portrait" src={portrait} alt="Yassine Ben Hawala" width="400" height="400" />
+          <Tilt className="scene" max={12}>
+            <img className="scene-shot scene-shot-back" src={`${shots}/car-sales/dashboard-800.webp`} alt="" width="800" height="457" />
+            <img className="scene-shot scene-shot-front" src={`${shots}/soaexa/preview-800.webp`} alt="" width="800" height="600" />
+            <img className="scene-portrait" src={portrait} alt="Yassine Ben Hawala" width="400" height="400" />
+          </Tilt>
         </div>
       </section>
 

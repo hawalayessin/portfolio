@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import Tilt from "../Tilt";
 import ExternalLink from "../ExternalLink";
 import Lightbox from "../Lightbox";
 import { useTranslation } from "../../i18n";
@@ -11,10 +12,14 @@ function ProjectCard({ project, text, headingLevel: Heading = "h2", eager = fals
   const openLabel = t(screenshots?.length > 1 ? "projects_screenshots" : "projects_preview");
 
   return (
-    <article className={cover ? "project" : "project project-textual"} id={project.id} tabIndex="-1">
-      {cover && (
-        <button type="button" className="project-media" onClick={() => setOpen(true)} aria-label={`${openLabel} : ${title}`}>
+    <article className="project" id={project.id} tabIndex="-1">
+      {cover ? (
+        <Tilt as="button" type="button" className="project-media" onClick={() => setOpen(true)} aria-label={`${openLabel} : ${title}`}>
+          {screenshots.slice(1, 3).reverse().map((shot, index, list) => (
+            <img key={shot.src} className={`project-ghost project-ghost-${list.length - index}`} src={shot.thumb} width="800" height="500" alt="" loading="lazy" decoding="async" />
+          ))}
           <img
+            className="project-cover"
             src={cover.thumb}
             srcSet={`${cover.thumb} 800w, ${cover.src} ${cover.width}w`}
             sizes="(max-width: 60rem) 92vw, 40rem"
@@ -24,7 +29,11 @@ function ProjectCard({ project, text, headingLevel: Heading = "h2", eager = fals
             loading={eager ? "eager" : "lazy"}
             decoding="async"
           />
-        </button>
+        </Tilt>
+      ) : (
+        <Tilt className="layer-stack" aria-hidden="true">
+          {project.path.map((step, index) => <span key={step} style={{ "--level": index }}>{step}</span>)}
+        </Tilt>
       )}
       <div className="project-body">
         <Heading>{title}</Heading>
